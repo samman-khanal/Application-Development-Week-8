@@ -1,0 +1,26 @@
+
+<div class="card shadow-sm border-0" style="width: 18rem;">
+    <img src="@Image" class="card-img-top" alt="@Name">
+    <div class="card-body text-center">
+        <h5 class="card-title">@Name</h5>
+        <p class="card-text">
+            <strong>Price:</strong> $@Price<br />
+            <strong>Likes:</strong> @Likes ❤️
+        </p>
+    </div>
+</div>
+
+
+@code {
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    [Parameter]
+    public string Image { get; set; } = "";
+
+    [Parameter]
+    public double Price { get; set; }
+
+    [Parameter]
+    public int Likes { get; set; }
+}

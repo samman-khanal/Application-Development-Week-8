@@ -1,0 +1,30 @@
+<div class="card shadow-sm border-0" style="width: 18rem;">
+    @if (!string.IsNullOrEmpty(Image))
+    {
+        <img src="@Image" class="card-img-top" alt="@Name" style="height: 180px; object-fit: cover;">
+    }
+    <div class="card-body text-center">
+        <h5 class="card-title text-truncate" title="@Name">@Name</h5>
+        @if (!string.IsNullOrEmpty(Ingredients))
+        {
+            <p class="card-text text-muted small mb-1">@Ingredients</p>
+        }
+        <p class="card-text mb-0">
+            <strong>Price:</strong> Rs. @Price
+        </p>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    [Parameter]
+    public string Ingredients { get; set; } = "";
+
+    [Parameter]
+    public decimal Price { get; set; }
+
+    [Parameter]
+    public string Image { get; set; } = ""; // optional if you want an image
+}

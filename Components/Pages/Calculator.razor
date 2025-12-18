@@ -1,0 +1,39 @@
+@page "/calculator"
+
+<h3 class="text-center mb-4 text-primary"><b>Calculator</b></h3>
+
+<div class="container p-4 border rounded shadow-sm" style="max-width: 450px; background-color: #f9f9f9;">
+    <div class="row g-3 mb-4">
+        <div class="col-6">
+            <label class="form-label fw-bold">Number 1</label>
+            <input type="number" class="form-control border-primary" @bind="Num1" placeholder="Enter first number" />
+        </div>
+
+        <div class="col-6">
+            <label class="form-label fw-bold">Number 2</label>
+            <input type="number" class="form-control border-primary" @bind="Num2" placeholder="Enter second number" />
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+        <button class="btn btn-outline-primary flex-fill" @onclick="Add">Add (+)</button>
+        <button class="btn btn-outline-secondary flex-fill" @onclick="Subtract">Subtract (-)</button>
+        <button class="btn btn-outline-success flex-fill" @onclick="Multiply">Multiply (×)</button>
+        <button class="btn btn-outline-danger flex-fill" @onclick="Divide">Divide (÷)</button>
+    </div>
+
+    <div class="alert alert-warning text-center fs-5 fw-semibold">
+        Result: <span class="text-dark">@Result</span>
+    </div>
+</div>
+
+@code {
+    private double Num1 { get; set; }
+    private double Num2 { get; set; }
+    private string Result { get; set; } = "0";
+
+    private void Add() => Result = (Num1 + Num2).ToString();
+    private void Subtract() => Result = (Num1 - Num2).ToString();
+    private void Multiply() => Result = (Num1 * Num2).ToString();
+    private void Divide() => Result = Num2 != 0 ? (Num1 / Num2).ToString() : "Cannot divide by zero";
+}

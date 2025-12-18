@@ -1,0 +1,37 @@
+@page "/products"
+@layout ProductLayout
+
+<h3><b>Products:</b></h3>
+
+<div class="container py-4">
+    <div class="row g-3">
+        @foreach (var product in products)
+        {
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <ProductCard Name="@product.Name"
+                             Price="@product.Price"
+                             Likes="@product.Likes"
+                             Image="@product.Image"/>
+            </div>
+        }
+    </div>
+</div>
+
+@code
+{
+    public class Product
+    {
+        public string Name { get; set; }
+        public double Price { get; set; }
+        public int Likes { get; set; }
+        public string Image { get; set; }
+    };
+
+    public List<Product> products = new()
+    {
+        new Product { Name = "Laptop", Price = 90000, Likes = 20, Image = "https://sm.pcmag.com/pcmag_uk/news/a/ai-enhance/ai-enhanced-m4-chips-reportedly-coming-to-apples-full-mac-li_e4vy.jpg" },
+        new Product { Name = "Phones", Price = 70000, Likes = 12, Image = "https://t-mobile.scene7.com/is/image/Tmusprod/Apple-iPhone-17-Pro-4x3-1:4x3?ts=1757617103913&dpr=on" },
+        new Product { Name = "Keyboard", Price = 12000, Likes = 14, Image = "https://i.ytimg.com/vi/SHHUYNTfQlw/maxresdefault.jpg" },
+        new Product { Name = "Mouse", Price = 5000, Likes = 18, Image = "https://i.ytimg.com/vi/Eq2cVlcamKY/maxresdefault.jpg" },
+    };
+}
